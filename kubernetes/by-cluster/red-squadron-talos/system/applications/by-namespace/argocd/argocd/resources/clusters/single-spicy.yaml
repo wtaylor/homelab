@@ -1,0 +1,31 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: single-spicy
+spec:
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: op-homelab
+  refreshInterval: 5m
+  data:
+  - secretKey: token
+    remoteRef:
+      key: argocd
+      property: cluster_single_spicy_bearer_token
+  target:
+    deletionPolicy: Delete
+    template:
+      engineVersion: v2
+      metadata:
+        labels:
+          argocd.argoproj.io/secret-type: cluster
+      data:
+        name: single-spicy
+        server: https://172.28.2.20:6443
+        config: |
+          {
+            "bearerToken": "{{ .token }}",
+            "tlsClientConfig": {
+              "caData": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJpVENDQVRDZ0F3SUJBZ0lSQUwyS3pwRklBTmp3cVN1TElibGdRb0V3Q2dZSUtvWkl6ajBFQXdJd0ZURVQKTUJFR0ExVUVDaE1LYTNWaVpYSnVaWFJsY3pBZUZ3MHlOakEyTURVeE5ESTRNREJhRncwek5qQTJNREl4TkRJNApNREJhTUJVeEV6QVJCZ05WQkFvVENtdDFZbVZ5Ym1WMFpYTXdXVEFUQmdjcWhrak9QUUlCQmdncWhrak9QUU1CCkJ3TkNBQVN3c1NabUJnRUN6Z0M2OE1meDBPSFVWdmJEWU90ODc2S0IyTVpQOWNIM2g2LzZhb1RYZm9WVjVnUjMKazc2QVMrS2J5bjZLZmJ2YUpBOUtrZVlSWUd6cm8yRXdYekFPQmdOVkhROEJBZjhFQkFNQ0FvUXdIUVlEVlIwbApCQll3RkFZSUt3WUJCUVVIQXdFR0NDc0dBUVVGQndNQ01BOEdBMVVkRXdFQi93UUZNQU1CQWY4d0hRWURWUjBPCkJCWUVGRXRHNURDbkxEdjZlR2NvTThhdnR1ZDIzbXVpTUFvR0NDcUdTTTQ5QkFNQ0EwY0FNRVFDSUNUemE5ZTcKNW15ZkU0M04yOWozemhIVVZpSU8vYmk0VTYzSVdpSkZjY3J5QWlBSW5sSDdTRFFDOEpraEEyQ1pxNEVWbDFRWgoxOXdtakVjK1FzeGhhRHlGZ3c9PQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg=="
+            }
+          }

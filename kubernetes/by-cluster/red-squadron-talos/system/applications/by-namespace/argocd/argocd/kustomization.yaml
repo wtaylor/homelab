@@ -6,9 +6,10 @@ commonAnnotations:
 namespace: argocd
 resources:
 - github.com/argoproj/argo-cd/manifests/cluster-install?ref=v3.6.4
-# - ./resources/ingress.yaml
 - ./resources/routes.yaml
 - ./resources/oidc-credentials.yaml
+# Clusters
+- ./resources/clusters/single-spicy.yaml
 # Repository Credentials
 - ./resources/repository-credentials/codeberg-wtaylor-credentials.yaml
 - ./resources/repository-credentials/w7x6t-dev-credentials.yaml
