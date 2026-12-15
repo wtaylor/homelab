@@ -2,8 +2,6 @@ apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
   name: system
-  finalizers:
-  - resources-finalizer.argocd.argoproj.io
 spec:
   description: System application project for normal cluster operation
   sourceRepos:
@@ -11,6 +9,8 @@ spec:
   destinations:
   - namespace: '*'
     server: https://kubernetes.default.svc
+  - namespace: '*'
+    name: single-spicy
   clusterResourceWhitelist:
   - group: '*'
     kind: '*'

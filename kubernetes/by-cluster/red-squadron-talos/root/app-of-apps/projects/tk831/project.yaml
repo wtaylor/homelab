@@ -9,6 +9,8 @@ spec:
   destinations:
   - namespace: '*'
     server: https://kubernetes.default.svc
+  - namespace: '*'
+    name: single-spicy
   clusterResourceWhitelist:
   - group: '*'
     kind: '*'
