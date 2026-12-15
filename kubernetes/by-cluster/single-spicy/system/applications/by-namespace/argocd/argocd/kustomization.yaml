@@ -1,0 +1,5 @@
+resources:
+- ./resources/ns.yaml
+- ./resources/rbac.yaml
+- ./resources/sa-token.yaml
+namespace: argocd
