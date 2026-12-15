@@ -1,6 +1,8 @@
 amends "package://github.com/jdx/hk/releases/download/v1.54.0/hk@1.54.0#/Config.pkl"
 import "package://github.com/jdx/hk/releases/download/v1.54.0/hk@1.54.0#/Builtins.pkl"
 
+exclude = List(".mise/locks", "**/*.lock")
+
 local linters = new Mapping<String, Step> {
     ["yamlfmt"] = Builtins.yamlfmt
     ["mise"] = Builtins.mise
