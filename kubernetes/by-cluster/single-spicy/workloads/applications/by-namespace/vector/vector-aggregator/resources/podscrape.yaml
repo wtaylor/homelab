@@ -1,0 +1,13 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMPodScrape
+metadata:
+  name: vector-aggregator
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: vector
+      app.kubernetes.io/instance: vector-aggregator
+      app.kubernetes.io/component: Aggregator
+  podMetricsEndpoints:
+  - port: metrics
+    path: /metrics

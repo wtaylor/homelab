@@ -7,3 +7,11 @@ resources:
 - ./resources/oidc-credentials.yaml
 - ./resources/grafana.yaml
 - ./resources/routes.yaml
+- ./resources/dashboards.yaml
+configMapGenerator:
+- name: grafana-dashboard-vector-aggregator
+  files:
+  - ./files/vector-aggregator.json
+  options:
+    # Referenced by name from a GrafanaDashboard, which kustomize doesn't rewrite
+    disableNameSuffixHash: true

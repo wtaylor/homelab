@@ -1,0 +1,73 @@
+# VictoriaMetrics observability dashboards, pinned to the component versions the
+# vm-operator deploys by default (operator v0.76.0: metrics v1.157.0, logs v1.55.0,
+# traces v0.13.0). Bump the tags alongside the operator.
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: victoriametrics-single-node
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana
+  folder: Observability Pipeline
+  url: https://raw.githubusercontent.com/VictoriaMetrics/VictoriaMetrics/v1.157.0/dashboards/victoriametrics.json
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: victoriametrics-vmagent
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana
+  folder: Observability Pipeline
+  url: https://raw.githubusercontent.com/VictoriaMetrics/VictoriaMetrics/v1.157.0/dashboards/vmagent.json
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: victoriametrics-operator
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana
+  folder: Observability Pipeline
+  url: https://raw.githubusercontent.com/VictoriaMetrics/VictoriaMetrics/v1.157.0/dashboards/operator.json
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: victorialogs-single-node
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana
+  folder: Observability Pipeline
+  url: https://raw.githubusercontent.com/VictoriaMetrics/VictoriaLogs/v1.55.0/dashboards/victorialogs.json
+  datasources:
+  - inputName: DS_PROMETHEUS
+    datasourceName: prometheus
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: victoriatraces-single-node
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana
+  folder: Observability Pipeline
+  url: https://raw.githubusercontent.com/VictoriaMetrics/VictoriaTraces/v0.13.0/dashboards/victoriatraces.json
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: vector-aggregator
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana
+  folder: Observability Pipeline
+  configMapRef:
+    name: grafana-dashboard-vector-aggregator
+    key: vector-aggregator.json

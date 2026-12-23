@@ -4,6 +4,8 @@ api:
   enabled: true
   address: 127.0.0.1:8686
 sources:
+  internal_metrics:
+    type: internal_metrics
   prw_generic:
     type: prometheus_remote_write
     address: 0.0.0.0:9090
@@ -22,6 +24,10 @@ sources:
     decoding:
       codec: native_json
 sinks:
+  metrics_expose:
+    type: prometheus_exporter
+    inputs: [internal_metrics]
+    address: 0.0.0.0:9598
   vlogs:
     inputs:
     - http_native_json_logs

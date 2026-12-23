@@ -2,6 +2,8 @@ commonAnnotations:
   app.w7x6t.dev/part-of: "k8s-cluster-system"
   app.w7x6t.dev/application: "vector-agent"
 namespace: vector
+resources:
+- resources/podscrape.yaml
 configMapGenerator:
 - name: vector-agent
   files:

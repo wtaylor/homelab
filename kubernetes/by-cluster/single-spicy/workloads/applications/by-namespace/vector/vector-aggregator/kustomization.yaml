@@ -4,6 +4,7 @@ commonAnnotations:
 namespace: vector
 resources:
 - resources/routes.yaml
+- resources/podscrape.yaml
 configMapGenerator:
 - name: vector-aggregator
   files:
@@ -47,6 +48,9 @@ helmCharts:
       protocol: TCP
     - name: httpmetrics
       containerPort: 8082
+      protocol: TCP
+    - name: metrics
+      containerPort: 9598
       protocol: TCP
     service:
       ports:
