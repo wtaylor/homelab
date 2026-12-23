@@ -7,14 +7,14 @@ helmCharts:
   repo: oci://ghcr.io/immich-app/immich-charts
   releaseName: immich
   namespace: tk831
-  version: "0.13.4"
+  version: "0.14.0"
   valuesInline:
     controllers:
       main:
         containers:
           main:
             image:
-              tag: v3.4.2
+              tag: v4.0.1
     immich:
       metrics:
         # Enabling this will create the service monitors needed to monitor immich with the prometheus operator
