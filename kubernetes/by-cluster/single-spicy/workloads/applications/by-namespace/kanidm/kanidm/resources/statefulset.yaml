@@ -27,7 +27,7 @@ spec:
         runAsNonRoot: true
       containers:
       - name: server
-        image: docker.io/kanidm/server:1.12.3
+        image: docker.io/kanidm/server:1.12.4
         imagePullPolicy: IfNotPresent
         securityContext:
           allowPrivilegeEscalation: false
