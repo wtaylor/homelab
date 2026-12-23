@@ -22,7 +22,7 @@ spec:
           claimName: tandoor-mediafiles
       containers:
       - name: tandoor
-        image: ghcr.io/tandoorrecipes/recipes:2.7.9
+        image: ghcr.io/tandoorrecipes/recipes:2.7.11
         imagePullPolicy: IfNotPresent
         envFrom:
         - configMapRef:
