@@ -10,7 +10,7 @@ helmCharts:
   repo: https://helm.cilium.io/
   releaseName: cilium
   namespace: kube-system
-  version: "1.20.5"
+  version: "1.20.6"
   valuesInline:
     upgradeCompatibility: "1.19"
     rollOutCiliumPods: true
