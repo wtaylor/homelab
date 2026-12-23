@@ -53,6 +53,14 @@ helmCharts:
       enabled: true
       podAnnotations:
         app.w7x6t.dev/service: "prometheus-node-exporter"
+    # Talos binds controller-manager and scheduler metrics to localhost, and runs
+    # etcd outside Kubernetes, so these scrapes can never reach their targets.
+    kubeControllerManager:
+      enabled: false
+    kubeScheduler:
+      enabled: false
+    kubeEtcd:
+      enabled: false
     vmagent:
       enabled: true
       spec:
