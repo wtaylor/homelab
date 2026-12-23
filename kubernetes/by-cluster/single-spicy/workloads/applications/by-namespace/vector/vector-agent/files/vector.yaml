@@ -133,20 +133,20 @@ transforms:
         "app": parsed
       }
 
-      .origin_type = "kubernetes_logs"
-      .origin_collector = "vector"
-      .host = %kubernetes_logs.pod_node_name
-
       pod_annotations = %kubernetes_logs.pod_annotations
       pod_labels = %kubernetes_logs.pod_labels
       node_labels = %kubernetes_logs.node_labels
+
+      .origin_type = "kubernetes_logs"
+      .origin_collector = "vector"
+      .machine_host = %kubernetes_logs.pod_node_name
+      .machine_host_physical = node_labels."topology.kubernetes.io/zone"
 
       .part_of = pod_annotations."app.w7x6t.dev/part-of"
       .application_name = pod_annotations."app.w7x6t.dev/application"
       .service_name = pod_annotations."app.w7x6t.dev/service"
       .env = pod_annotations."app.w7x6t.dev/env"
       .instance = pod_annotations."app.w7x6t.dev/instance"
-      .host_physical = node_labels."topology.kubernetes.io/zone"
 
       .kubernetes_cluster_name = "single-spicy"
       .kubernetes_node_hostname = %kubernetes_logs.pod_node_name

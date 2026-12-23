@@ -35,7 +35,7 @@ sinks:
     query:
       _msg_field: _msg
       _time_field: _time
-      _stream_fields: "part_of,application_name,service_name,instance,env,host,host_physical,kubernetes_cluster_name,kubernetes_pod_name,kubernetes_container_name"
+      _stream_fields: "part_of,application_name,service_name,instance,env,machine_host,machine_host_physical,kubernetes_cluster_name,kubernetes_pod_name,kubernetes_container_name"
   vmetrics:
     type: prometheus_remote_write
     inputs:
