@@ -9,6 +9,8 @@ spec:
   selector:
     matchLabels:
       app.kubernetes.io/name: tandoor
+  strategy:
+    type: Recreate
   template:
     metadata:
       annotations:

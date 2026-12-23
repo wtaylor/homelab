@@ -82,6 +82,8 @@ patches:
       name: immich-server
       namespace: tk831
     spec:
+      strategy:
+        type: Recreate
       template:
         spec:
           containers:
