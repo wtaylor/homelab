@@ -24,7 +24,7 @@ spec:
           claimName: joplin-data-pvc
       containers:
       - name: joplin
-        image: joplin/server:3.7.6
+        image: joplin/server:3.8.1
         imagePullPolicy: IfNotPresent
         envFrom:
         - configMapRef:

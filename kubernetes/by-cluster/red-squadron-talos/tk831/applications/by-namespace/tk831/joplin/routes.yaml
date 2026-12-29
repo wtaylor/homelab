@@ -30,6 +30,14 @@ spec:
     - path:
         type: PathPrefix
         value: /
+    filters:
+    # Joplin 3.8+ trusts X-Real-IP for rate limiting and logging, so it must be
+    # overwritten with the actual client address rather than passed through.
+    - type: RequestHeaderModifier
+      requestHeaderModifier:
+        set:
+        - name: X-Real-IP
+          value: "%DOWNSTREAM_REMOTE_ADDRESS_WITHOUT_PORT%"
     backendRefs:
     - name: joplin
       port: 80
