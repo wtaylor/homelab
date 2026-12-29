@@ -22,7 +22,7 @@ spec:
           claimName: homeassistant-data
       containers:
       - name: homeassistant
-        image: homeassistant/home-assistant:2026.12.3
+        image: homeassistant/home-assistant:2026.12.4
         imagePullPolicy: IfNotPresent
         env:
         - name: TZ
